@@ -1660,15 +1660,30 @@ it:
 Dalla lista di Wikipedia per le sue 195 isole, e da Wikidata per le altre, dove ha un numero: quasi tutte le isole piccole non ne hanno, e hanno pochi abitanti.
 
 en:
-Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Nine other countries have islets under 1 km² in all.
+Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Gibraltar, Monaco, Slovenia and Bosnia and Herzegovina have only islets smaller than a hectare.
 it:
-Tutte le isole: i poligoni delle terre di OpenStreetMap (© i contributori di [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL), senza il Peloponneso e la penisola di Cassandra, staccati da canali, né le isole dei laghi; il paese da [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (superficie, popolazione); Wikidata. Altri nove paesi hanno isolotti per meno di 1 km² in tutto.
+Tutte le isole: i poligoni delle terre di OpenStreetMap (© i contributori di [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL), senza il Peloponneso e la penisola di Cassandra, staccati da canali, né le isole dei laghi; il paese da [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (superficie, popolazione); Wikidata. Gibilterra, Monaco, la Slovenia e la Bosnia ed Erzegovina hanno solo isolotti più piccoli di un ettaro.
 
 en: Egypt
 it: Egitto
 
 en: Libya
 it: Libia
+
+en: Montenegro
+it: Montenegro
+
+en: Lebanon
+it: Libano
+
+en: Morocco
+it: Marocco
+
+en: Syria
+it: Siria
+
+en: Israel
+it: Israele
 
 en: Algeria
 it: 

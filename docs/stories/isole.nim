@@ -227,12 +227,13 @@ nbText: tr"Here they are by country, with the 195 of the list among them:"
 
 const countryKm2 = {"IT": 302_068.0, "CY": 9_251.0, "FR": 551_695.0, "GR": 131_957.0, "ES": 505_990.0,
                     "TN": 163_610.0, "HR": 56_594.0, "MT": 316.0, "TR": 783_562.0, "AL": 28_748.0,
-                    "EG": 1_010_408.0, "LY": 1_759_541.0, "DZ": 2_381_741.0}.toTable
+                    "EG": 1_010_408.0, "LY": 1_759_541.0, "DZ": 2_381_741.0,
+                    "ME": 13_812.0, "LB": 10_452.0, "MA": 446_550.0, "SY": 185_180.0, "IL": 22_145.0}.toTable
   ## Each country's area (Wikipedia; France: metropolitan; Cyprus: the whole island).
 
 nbShowCode:
   let every = story("countries.csv")
-  let d = every.keep(proc (i: int): bool = every["km2", i].toFloat >= 1)
+  let d = every.keep(proc (i: int): bool = every["hectare", i].toFloat >= 1)
                .withColumn("share", proc (i: int): Value =
                  toValue(every["km2", i].toFloat / countryKm2[$every["code", i]]))
   let t = tabella(d, rownameCol = "code", locale = lang):
@@ -246,6 +247,7 @@ nbShowCode:
     tabOptions(tableFontSize = "14px", dataRowPaddingHorizontal = "3px", columnLabelsPaddingHorizontal = "3px")
     fmtFraction "share", accuracy = "low"
     subSmallVals "share", threshold = 0.01, smallPattern = "<1/100"
+    subSmallVals "km2", threshold = 1, smallPattern = "<1"
     tabSpanner tr"islands", ["hectare", "listed"]
     colsLabel:
       hectare: tr"all"
@@ -263,7 +265,7 @@ nbShowCode:
       loc.columnLabels(cols("hectare"))
     tabFootnote tr"From Wikipedia's list for its 195 islands, and from Wikidata for the others, where it has a count: most small islands have none, and few people.",
       loc.columnLabels(cols("people"))
-    tabSourceNote md(tr"Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Nine other countries have islets under 1 km² in all.")
+    tabSourceNote md(tr"Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Gibraltar, Monaco, Slovenia and Bosnia and Herzegovina have only islets smaller than a hectare.")
   nbTable t
 
 nbNote(tr"""
