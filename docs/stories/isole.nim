@@ -216,9 +216,13 @@ residence from 1947 to 1979, where he received heads of state, and is now a nati
 Sazan, Albania's largest island, is a military zone. Petalas, the last, is the largest private
 island of Greece, with 4,000 olive trees and nobody living there.
 
-Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,337 islands of a
-hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,142 a
-dot in the colour of the circles.
+Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,307 islands of a
+hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,112 a
+dot in the colour of the circles. The count leaves out the breakwaters of the harbours, which the
+map draws as land, and the islands inside lagoons, such as Venice, Murano and Burano, which it
+fills as land, like those of lakes. Where an official count measures the same thing, the two
+agree: Croatia's Hydrographic Institute has 79 islands over 1 km² and 525 islets of a hectare or
+more, and OpenStreetMap 79 and 524. The data page tells how else the count was checked.
 """
 
 nbDrawing data / "map-every.svg", tr"Every island of a hectare or more: the 195 of the list in blue, the others in the colour of the circles"

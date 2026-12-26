@@ -1616,9 +1616,13 @@ residence from 1947 to 1979, where he received heads of state, and is now a nati
 Sazan, Albania's largest island, is a military zone. Petalas, the last, is the largest private
 island of Greece, with 4,000 olive trees and nobody living there.
 
-Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,337 islands of a
-hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,142 a
-dot in the colour of the circles.
+Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,307 islands of a
+hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,112 a
+dot in the colour of the circles. The count leaves out the breakwaters of the harbours, which the
+map draws as land, and the islands inside lagoons, such as Venice, Murano and Burano, which it
+fills as land, like those of lakes. Where an official count measures the same thing, the two
+agree: Croatia's Hydrographic Institute has 79 islands over 1 km² and 525 islets of a hectare or
+more, and OpenStreetMap 79 and 524. The data page tells how else the count was checked.
 it:
 ### Quante sono
 
@@ -1642,9 +1646,13 @@ residenza estiva di Tito dal 1947 al 1979, dove riceveva i capi di stato, e oggi
 nazionale. Saseno, la più grande isola dell'Albania, è una zona militare. Petalas, l'ultima, è la
 più grande isola privata della Grecia, con 4.000 ulivi e nessuno che ci vive.
 
-Contate sulla costa di OpenStreetMap, che disegna ogni isolotto, il mare ha 2.337 isole di un
-ettaro o più, vicino alla stima: sulla carta, le 195 della lista in blu e le altre 2.142 un punto
-del colore dei cerchi.
+Contate sulla costa di OpenStreetMap, che disegna ogni isolotto, il mare ha 2.307 isole di un
+ettaro o più, vicino alla stima: sulla carta, le 195 della lista in blu e le altre 2.112 un punto
+del colore dei cerchi. Il conteggio lascia fuori le dighe dei porti, che la carta disegna come
+terra, e le isole dentro le lagune, come Venezia, Murano e Burano, che riempie di terra come i
+laghi. Dove un conteggio ufficiale misura la stessa cosa, i due coincidono: l'Istituto idrografico
+croato ha 79 isole sopra 1 km² e 525 isolotti di un ettaro o più, OpenStreetMap 79 e 524. La
+pagina dei dati racconta come altro è stato verificato il conteggio.
 
 en: of its land
 it: del suo territorio

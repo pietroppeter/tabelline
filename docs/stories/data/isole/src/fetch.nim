@@ -4,7 +4,8 @@
 ##
 ## Hosts: en.wikipedia.org (wikitext, `action=raw`), query.wikidata.org (SPARQL, CSV),
 ## osmdata.openstreetmap.de (OpenStreetMap's land polygons), www.marineregions.org (the IHO's
-## seas) and raw.githubusercontent.com (Natural Earth's countries). A file already in the folder is not downloaded
+## seas), raw.githubusercontent.com (Natural Earth's countries) and overpass.kumi.systems (OpenStreetMap's
+## harbour works). A file already in the folder is not downloaded
 ## again, so a run that stops can be started again. Standard library only.
 import std/[httpclient, uri, net, sequtils, json]
 import common
@@ -33,6 +34,11 @@ proc save(path, url: string, body = "", accept = "") =
               else: c.request(url)
       if r.status.startsWith("404"):   # a red link: no page
         writeFile(path, ""); return
+      if r.status.startsWith("429"):   # too many requests: wait a minute, then try again
+        inc tries
+        if tries >= 20: raise newException(IOError, r.status & " " & url)
+        sleep 60_000
+        continue
       if not r.status.startsWith("200"): raise newException(IOError, r.status & " " & url)
       writeFile(path, r.body)
       echo "  ", path.extractFilename, " ", r.body.len, " bytes"
@@ -225,4 +231,22 @@ for sea in ihoSeas:
     if r["placeType"].getStr == "IHO Sea Area":
       save(raw / "iho" / sea.replace(' ', '_') & ".jsonld",
            "https://www.marineregions.org/rest/getGazetteerGeometries.jsonld/" & $r["MRGID"].getInt & "/")
+# ------------------------------------------------------------- 6. harbour works
+
+# Some of OpenStreetMap's land polygons in the sea are harbour works, not islands: a breakwater
+# that stands apart from the shore is drawn with a coastline, so it is a polygon of its own.
+# extract.nim finds them with the breakwaters, piers, groynes, quays and dykes that OpenStreetMap
+# draws, from the Overpass API, in strips of 4 degrees.
+createDir(raw / "overpass")
+const works = "way[\"man_made\"~\"^(breakwater|pier|groyne|quay|dyke)$\"]"
+for west in countup(-6, 34, 4):
+  let path = raw / "overpass" / "works_" & $west & ".json"
+  let q = "[out:json][timeout:500];" & works & "(30," & $west & ",46.5," & $(west + 4) & ");out tags geom;"
+  for attempt in 1 .. 8:   # a busy server answers with an error page: wait and ask again
+    try: save(path, "https://overpass.kumi.systems/api/interpreter", "data=" & encodeUrl(q))
+    except IOError, OSError, HttpRequestError, TimeoutError: discard
+    if fileExists(path) and readFile(path).startsWith("{"): break
+    if fileExists(path): removeFile(path)
+    sleep 30_000 * attempt
+  if not fileExists(path): quit "Overpass did not answer for " & path
 echo "done"

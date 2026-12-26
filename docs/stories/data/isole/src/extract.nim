@@ -7,7 +7,7 @@
 ## OpenStreetMap (the land polygon that holds its point on Wikidata), simplified to at most 120
 ## points, in kilometres; which island each World Heritage Site and each airport is on; and
 ## what needs reading wikitext: the weather boxes, the regions' unemployment and GDP.
-import std/[json, math, algorithm, sequtils, tables, sets, parsecsv, streams, memfiles]
+import std/[json, math, algorithm, sequtils, tables, sets, parsecsv, streams, memfiles, os]
 import common
 
 let raw = paramStr(1)
@@ -350,11 +350,72 @@ proc countryOf(lon, lat: float): string =
     if best >= 0 and d < reach.float * 25: break   # a cell is at least 25 km across
   if best >= 0: countries[best].code else: ""
 
-const canals = [(22.0, 37.5), (23.42, 40.05)]   # the Peloponnese and Kassandra, cut off by a canal
-var inMed: seq[int]
+# The Peloponnese, Kassandra and Ceuta's Monte Hacho are cut off from the mainland only by a canal
+# (Corinth's, Potidea's, the Foso Real of San Felipe).
+const canals = [(22.0, 37.5), (23.42, 40.05), (-5.296, 35.894)]
+
+# Some polygons in the sea are harbour works, not islands: a breakwater that stands apart from the
+# shore has a coastline of its own. A polygon not of the list and under 1 km² is one when half its
+# coast or more runs within 25 m of a breakwater, pier, groyne, quay or dyke that OpenStreetMap
+# draws, or when it is long and thin (4π·area / coast² under 0.06: a circle is 1, Genoa's outer
+# breakwater 0.01) and Wikidata has no island on it or within 300 m.
+type Seg = (float, float, float, float)
+var works: Table[(int, int), seq[Seg]]   # in cells of 0.002 degrees, about 200 m
+proc wcell(x: float): int = int(floor(x * 500))
+for path in walkFiles(raw / "overpass" / "works_*.json"):
+  for w in parseFile(path)["elements"]:
+    let g = w{"geometry"}
+    if g.isNil: continue
+    for i in 0 ..< g.len - 1:
+      let s = (g[i]["lon"].getFloat, g[i]["lat"].getFloat, g[i + 1]["lon"].getFloat, g[i + 1]["lat"].getFloat)
+      for cx in wcell(min(s[0], s[2])) .. wcell(max(s[0], s[2])):
+        for cy in wcell(min(s[1], s[3])) .. wcell(max(s[1], s[3])):
+          works.mgetOrPut((cx, cy), @[]).add s
+var named: Table[(int, int), seq[(float, float)]]   # the islands Wikidata knows, by their point
+for w in readRows(raw / "wd_all_islands.csv"):
+  if w["coord"].len == 0: continue
+  let (x, y) = point(w["coord"])
+  named.mgetOrPut((wcell(x), wcell(y)), @[]).add (x, y)
+
+proc nearWork(x, y: float): bool =
+  ## Whether the point is within 25 m of a harbour work.
+  let kx = kmLon(y) * 1000
+  for cx in wcell(x) - 1 .. wcell(x) + 1:
+    for cy in wcell(y) - 1 .. wcell(y) + 1:
+      for (x1, y1, x2, y2) in works.getOrDefault((cx, cy)):
+        let (ax, ay, bx, by) = ((x1 - x) * kx, (y1 - y) * kmLat * 1000, (x2 - x) * kx, (y2 - y) * kmLat * 1000)
+        let (dx, dy) = (bx - ax, by - ay)
+        let t = if dx * dx + dy * dy == 0: 0.0 else: clamp(-(ax * dx + ay * dy) / (dx * dx + dy * dy), 0.0, 1.0)
+        if hypot(ax + t * dx, ay + t * dy) < 25: return true
+
+proc isNamed(r: Ring): bool =
+  ## Whether Wikidata has an island on the ring or within 300 m of its centroid.
+  let (x, y) = r.centroid
+  for cx in wcell(r.lo[0]) - 2 .. wcell(r.hi[0]) + 2:
+    for cy in wcell(r.lo[1]) - 2 .. wcell(r.hi[1]) + 2:
+      for (px, py) in named.getOrDefault((cx, cy)):
+        if r.contains(px, py) or hypot((px - x) * kmLon(y), (py - y) * kmLat) < 0.3: return true
+
+proc isHarbourWork(r: Ring): bool =
+  if r.island >= 0 or r.km2 >= 1 or r.km2 < 0.01: return false
+  var (coast, near) = (0.0, 0.0)
+  for i in 0 .. r.pts.high:
+    let (x1, y1) = r.pts[i]
+    let (x2, y2) = r.pts[(i + 1) mod r.pts.len]
+    let d = hypot((x2 - x1) * kmLon(y1), (y2 - y1) * kmLat)
+    coast += d
+    if nearWork(x1, y1): near += d
+  near >= coast / 2 or (4 * PI * r.km2 / (r.coastKm * r.coastKm) < 0.06 and not r.isNamed)
+
+var inMed, harbourWorks: seq[int]
 for k, r in rings:
   let (lon, lat) = ((r.lo[0] + r.hi[0]) / 2, (r.lo[1] + r.hi[1]) / 2)
-  if inSea(lon, lat) and not canals.anyIt(r.contains(it[0], it[1])): inMed.add k
+  if inSea(lon, lat) and not canals.anyIt(r.contains(it[0], it[1])):
+    if r.isHarbourWork: harbourWorks.add k else: inMed.add k
+writeCsv(stage / "harbour_works.csv", "OpenStreetMap's land polygons in the sea that are harbour works, not islands (© OpenStreetMap contributors, ODbL): under 1 km², with half their coast or more within 25 m of a breakwater, pier, groyne, quay or dyke, or long and thin with no island named on them; the centroid of each (lon, lat), its km² and its country from Natural Earth (public domain).",
+  ["lon", "lat", "km2", "code"],
+  harbourWorks.mapIt(@[formatFloat(rings[it].centroid[0], ffDecimal, 4), formatFloat(rings[it].centroid[1], ffDecimal, 4),
+                       formatFloat(rings[it].km2, ffDecimal, 4), countryOf((rings[it].lo[0] + rings[it].hi[0]) / 2, (rings[it].lo[1] + rings[it].hi[1]) / 2)]))
 
 # each ring's people
 var ringCells: Table[(int, int), seq[int]]
@@ -404,7 +465,7 @@ for k in inMed:
                   formatFloat((r.lo[0] + r.hi[0]) / 2, ffDecimal, 4), formatFloat((r.lo[1] + r.hi[1]) / 2, ffDecimal, 4),
                   r.ihoSeaOf, formatFloat(r.centroid[0], ffDecimal, 4), formatFloat(r.centroid[1], ffDecimal, 4)]
 echo everyRows.len, " islands in the sea"
-writeCsv(stage / "every_island.csv", "Every island of the Mediterranean: each of OpenStreetMap's land polygons in the sea (© OpenStreetMap contributors, ODbL; not the Peloponnese and Kassandra, cut off by canals; lakes are land there), the list's island it is (title), its country from Natural Earth's countries (public domain; the one that holds its middle, or the closest; Alborán by hand), its km², and the largest count of people on Wikidata (P1082) of an island whose point is on it; the middle of its box (lon, lat); its sea as the IHO draws them (Limits of Oceans and Seas, 1953; Marine Regions, CC BY 4.0), the one around most of its coast; and the centroid of its outline (clon, clat).",
+writeCsv(stage / "every_island.csv", "Every island of the Mediterranean: each of OpenStreetMap's land polygons in the sea (© OpenStreetMap contributors, ODbL; not the Peloponnese, Kassandra and Ceuta's Monte Hacho, cut off by canals, nor harbour works; lakes and lagoons are land there), the list's island it is (title), its country from Natural Earth's countries (public domain; the one that holds its middle, or the closest; Alborán by hand), its km², and the largest count of people on Wikidata (P1082) of an island whose point is on it; the middle of its box (lon, lat); its sea as the IHO draws them (Limits of Oceans and Seas, 1953; Marine Regions, CC BY 4.0), the one around most of its coast; and the centroid of its outline (clon, clat).",
   ["title", "code", "km2", "wd_people", "lon", "lat", "iho_sea", "clon", "clat"], everyRows)
 
 proc perpendicular(p, a, b: (float, float)): float =

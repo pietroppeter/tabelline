@@ -296,20 +296,61 @@ nbText: """
 ## Every island
 
 The list stops at 5.5 km². To say how many islands a country or a sea has, `extract.nim` keeps
-every polygon of OpenStreetMap's land in the sea: 24,358, from Sicily to rocks of a few square
-metres (not the Peloponnese and Kassandra, which only a canal cuts off, and not the islands in
-lakes, which OpenStreetMap's land polygons fill as land). The sea is the box of the map, from Gibraltar to the
+every polygon of OpenStreetMap's land in the sea: 24,330, from Sicily to rocks of a few square
+metres (not the Peloponnese, Kassandra and Ceuta's Monte Hacho, which only a canal cuts off, and
+not the islands in lakes and lagoons, which OpenStreetMap's land polygons fill as land). The sea is the box of the map, from Gibraltar to the
 Levant, less the Atlantic, the Bay of Biscay, the Black Sea and the Red Sea, which the box reaches
 too: eight islets on Spain's and France's coast of the Bay of Biscay were counted until a review
 of the story saw them on the map. Each gets the list's island it is, if
 any; a country, from Natural Earth's countries at 1:10 million (public domain), the one that
 holds its middle or else the closest; the people Wikidata counts on it; and its sea. The story
-counts those of a hectare or more, 0.01 km²: smaller ones are mostly rocks, and some are piers,
-breakwaters and harbour works drawn as land, as around the port of Genoa. The closest country is not always
+counts those of a hectare or more, 0.01 km²: smaller ones are mostly rocks. Some polygons are
+not islands but harbour works, a breakwater that stands apart from the shore, as at the port of
+Genoa: `extract.nim` leaves them out, and how it finds them is below. The closest country is not always
 the right one: Alborán, seven hectares in the middle of its sea, is Spain's, and closer to
 Morocco; Agathonisi and Kastellorizo are Greece's, and closer to Turkey. The list's islands take
 the list's country; Alborán is set by hand.
 """ & excerpt("# Every island of the sea, by country") & """
+
+### How the count was checked
+
+The count of every island of a hectare or more, 2,307, is one of the story's findings, and other
+sources give very different numbers, so it was checked five ways, on 25 December 2026, at Pietro's
+request.
+
+- *From the start again*, with that day's land polygons: 2,337 again, before the harbour works
+  below were left out.
+- *Against an official count.* Croatia's Hydrographic Institute measured every island, islet
+  and rock of its coast on maps at 1:25,000 ([Duplančić Leder, Ujević and Čala,
+  2004](https://doi.org/10.15291/geoadria.127)): 79 islands over 1 km², 525 islets from a hectare
+  to 1 km², and 642 rocks. OpenStreetMap has 79 and 524, and 61.6 km² of islets for the
+  Institute's 62.4. Croatia's coast in OpenStreetMap may be drawn from the same maps, so the two
+  are not wholly independent. The page checks the 79 and the 524 every time it is built, at the
+  end.
+- *Forty at random*, of the islands that are not on the list, looked up one by one in
+  OpenStreetMap's data: 38 are islands, 34 with a name (Yuvarlak Ada, Gaidouronisi, Cominotto,
+  Isola delle Correnti...). The other two were a piece of a harbour at Zadar and a polygon beside
+  a pier.
+- *Not islands.* That led to the harbour works. A polygon not of the list and under 1 km² is
+  left out when half its coast or more runs within 25 m of a breakwater, pier, groyne, quay or
+  dyke that OpenStreetMap draws (from the Overpass API), or when it is long and thin, 4π·area /
+  coast² under 0.06 (a circle is 1, Genoa's outer breakwater 0.01), and Wikidata has no island on
+  it. That leaves out 31, in `harbour_works.csv`: the breakwaters of Genoa, La Spezia, Livorno,
+  Marseille, Sète, Patras, Algiers, Beirut and Barcelona, and a few strips of shore cut off by a
+  stream or a marsh (at Marmaris, İzmir, the mouth of the Kalamas). Ceuta's Monte Hacho, 3.5 km²,
+  is cut off by the Foso Real, a moat, and is left out like the Peloponnese. La Manga del Mar
+  Menor, a sand bar cut by channels into two pieces of 3.9 and 1.8 km², is kept.
+- *Against another coastline.* GSHHG ([Wessel and Smith,
+  1996](https://www.soest.hawaii.edu/pwessel/gshhg/)), the coastline of NOAA and the University
+  of Hawaii, is drawn apart from OpenStreetMap, at about 1:250,000. Of the islands of 10 ha or
+  more, 95% are in both. GSHHG has 5,119 polygons of a hectare or more, for two reasons: its
+  smallest islets are coarser, and it draws as islands the land inside lagoons and deltas, the
+  lagoon of Venice, Grado and Marano, Messolonghi, Lake Manzala, the Camargue, the Po's delta.
+  OpenStreetMap fills the lagoons as land, like the lakes, so Venice, the Lido, Murano and Burano
+  are not counted.
+
+How small an island may be changes the count most: at half a hectare it would be 2,967; at two
+hectares, 1,838; at 1 km², 380 (counted on that day's polygons, with the harbour works).
 
 ## Maps
 
@@ -320,7 +361,7 @@ drawing names its parts (`sea`, `land`, `main`, `dot`, `limit`) and the page's t
 them, so the maps change with the look: the west and the east of the sea, in English and in
 Italian, and Sicily with its islands, where the islands of Sicily are filled instead of the main
 ones. A last one, of every island, has no names and nothing filled: a blue dot for
-each of the 195, and a smaller one for each of the 2,142 others of a hectare or more, from
+each of the 195, and a smaller one for each of the 2,112 others of a hectare or more, from
 `others.csv`.
 
 For the page of all 195 islands it draws two small maps more: each sea in the whole
@@ -357,13 +398,13 @@ of all the regions of the list, a group by year.
 nbText: """
 ## The tables
 
-Eleven files, in `docs/stories/data/isole/`, each with a first line that says what it is made
+Twelve files, in `docs/stories/data/isole/`, each with a first line that says what it is made
 from; and three written by Claude, the AI that made these pages.
 """
 
 nbShowCode:
   var files: seq[tuple[file: string, rows: int, columns: int, about: string]]
-  for f in ["islands.csv", "main.csv", "countries.csv", "seas.csv", "others.csv", "heritage.csv", "airports.csv", "passengers.csv",
+  for f in ["islands.csv", "main.csv", "countries.csv", "seas.csv", "others.csv", "harbour_works.csv", "heritage.csv", "airports.csv", "passengers.csv",
             "climate.csv", "stations.csv", "unemployment.csv", "regions.csv", "history.csv", "highlights.csv"]:
     let d = story(f)
     files.add (f, d.nrows, d.ncols, about(f).split(": ")[0].split(". ")[0].split(" (")[0].split(", with")[0].split(", one")[0])
@@ -374,8 +415,8 @@ nbShowCode:
       file: ""
       about: ""
     tabStyle style.text(size = "12px") & style.css("overflow-wrap: anywhere"), loc.body(cols("about"))
-    tabRowGroup "made by process.nim", toSeq(0 .. 10)
-    tabRowGroup "written by Claude", [11, 12, 13]
+    tabRowGroup "made by process.nim", toSeq(0 .. 11)
+    tabRowGroup "written by Claude", [12, 13, 14]
     rowGroupOrder ["made by process.nim", "written by Claude"]
   nbTable t
 
@@ -417,6 +458,13 @@ nbShowCode:
   let worst = toSeq(0 ..< main.nrows).mapIt(abs(islands["outline_km2", islandRow(main["title", it])].toFloat / main["km2", it].toFloat - 1)).max
   var siteSum = 0
   for i in 0 ..< islands.nrows: siteSum += islands["heritage", i].toFloat.int
+  let others = story("others.csv")
+  var (hrIslands, hrIslets) = (0, 0)
+  for i in 0 ..< islands.nrows:
+    if $islands["code", i] == "HR": inc hrIslands
+  for i in 0 ..< others.nrows:
+    if $others["code", i] == "HR":
+      if others["km2", i].toFloat >= 1: inc hrIslands else: inc hrIslets
   let checks = @[
     ("the list has 195 islands, in order of area", islands.nrows == 195 and toSeq(1 ..< islands.nrows).allIt(islands["km2", it].toFloat <= islands["km2", it - 1].toFloat)),
     ("every island of the list has one of the IHO's seas", toSeq(0 ..< islands.nrows).allIt(not islands["iho_sea", it].isNull)),
@@ -425,6 +473,7 @@ nbShowCode:
     ("every main island has twelve monthly highs", mains.allIt(clim.has("title", it))),
     ("every main island but Djerba has a region", toSeq(0 ..< main.nrows).allIt(main["region", it].isNull == (main["island", it] == "Djerba"))),
     ("the heritage table and the islands' counts agree", siteSum == sites.nrows),
+    ("Croatia has 79 islands over 1 km² and 524 islets, near the Hydrographic Institute's 79 and 525", hrIslands == 79 and hrIslets == 524),
     ("passengers are counted once per island and year", toSeq(1 ..< pax.nrows).allIt(pax["title", it] != pax["title", it - 1] or pax["year", it].toFloat > pax["year", it - 1].toFloat))]
   var d = TableData()
   d.addColumn("ok", checks.mapIt(toValue(if it[1]: "circle-check" else: "circle-xmark")))
