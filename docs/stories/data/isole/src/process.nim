@@ -152,13 +152,14 @@ concat([
 
 # Every island of the sea, by country: extract.nim's rings of OpenStreetMap, each with its country
 # from Natural Earth and its people on Wikidata; the list's islands take the list's country and
-# area and people (Natural Earth's closest country for Agathonisi and Kastellorizo is Turkey).
+# area and people (Natural Earth's closest country for Agathonisi and Kastellorizo is Turkey; the
+# list gives Île du Levant no area, so it takes its polygon's).
 let listed = islands.lazy
   .select(col.title, col.code.alias("list_code"), col.km2.alias("list_km2"), col.population.cast(Float64).alias("list_people"), col.main)
 rd(stage / "every_island.csv")
   .select(col.title, col.code, col.km2.num, col.wd_people.num)
   .join(listed, on = ["title"], how = JoinType.Left)
-  .withColumns(col.list_code.fillNull(col.code).alias("code"), col.list_km2.fillNull(col.km2).alias("km2"),
+  .withColumns(col.list_code.fillNull(col.code).alias("code"), `when`(col.list_km2 > 0).then(col.list_km2).otherwise(col.km2).alias("km2"),
                col.list_people.fillNull(col.wd_people).alias("people"))
   .groupBy(col.code)
   .agg(len().alias("islands"), col.km2.filter(col.km2 >= 0.01).len.alias("hectare"),
@@ -166,10 +167,16 @@ rd(stage / "every_island.csv")
        col.km2.sum.round(1).alias("km2"), col.people.sum.cast(Int64).alias("people"),
        col.people.count.alias("peopled"))
   .sort("km2", descending = true).collect
-  .save("countries.csv", "Every island of the Mediterranean, by country: OpenStreetMap's land polygons in the sea (© OpenStreetMap contributors, ODbL; not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes), the country from Natural Earth (public domain), the area and people from Wikipedia's list for its 195 islands, and for the others the polygon's area and the people on Wikidata (P1082). islands: every polygon; hectare: those of 0.01 km² or more; listed and main: of the 195 and the 35; peopled: those with a count.")
+  .save("countries.csv", "Every island of the Mediterranean, by country: OpenStreetMap's land polygons in the sea (© OpenStreetMap contributors, ODbL; not the Peloponnese, Kassandra and Ceuta's Monte Hacho, cut off by canals, nor harbour works, nor islands in lakes and lagoons), the country from Natural Earth (public domain), the area and people from Wikipedia's list for its 195 islands, and for the others the polygon's area and the people on Wikidata (P1082). islands: every polygon; hectare: those of 0.01 km² or more; listed and main: of the 195 and the 35; peopled: those with a count.")
+
+# The harbour works that extract.nim left out, for the data page.
+rd(stage / "harbour_works.csv")
+  .select(col.lon.num, col.lat.num, col.km2.num, col.code)
+  .sort("km2", descending = true).collect
+  .save("harbour_works.csv", "OpenStreetMap's land polygons in the sea that are harbour works, not islands, and are not counted (© OpenStreetMap contributors, ODbL): under 1 km², with half their coast or more within 25 m of a breakwater, pier, groyne, quay or dyke that OpenStreetMap draws, or long and thin with no island named on them; the centroid (lon, lat), the km² and the country from Natural Earth (public domain).")
 
 # Every island of the sea, by the IHO's sea: the other islands, not the list's, of a hectare or
-# more (smaller ones are mostly rocks, and some piers and breakwaters drawn as land).
+# more (smaller ones are mostly rocks).
 rd(stage / "every_island.csv")
   .select(col.title, col.km2.num, col.iho_sea)
   .filter(col.title.isNull and col.km2 >= 0.01)

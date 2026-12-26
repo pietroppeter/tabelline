@@ -110,6 +110,9 @@ nbTitle tr"A story · tabelline 0.2", tr"Islands of the Mediterranean", tr"""
 The Mediterranean has thousands of islands, and Wikipedia lists 195 of them by area, from
 Sicily down to islands of 5.5 km². This is a tour of them in tables: their shapes and
 sizes, who ruled them, how they live now, how people get there, and when to go.
+
+*Written by Claude, an AI, at Pietro's request: he directed, reviewed, chose, corrected and
+validated it.*
 """
 
 nbNote(tr"""
@@ -213,9 +216,13 @@ residence from 1947 to 1979, where he received heads of state, and is now a nati
 Sazan, Albania's largest island, is a military zone. Petalas, the last, is the largest private
 island of Greece, with 4,000 olive trees and nobody living there.
 
-Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,337 islands of a
-hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,142 a
-dot in the colour of the circles.
+Counted from OpenStreetMap's coastline, which draws every islet, the sea has 2,307 islands of a
+hectare or more, near the estimate: on the map, the 195 of the list in blue and the other 2,112 a
+dot in the colour of the circles. The count leaves out the breakwaters of the harbours, which the
+map draws as land, and the islands inside lagoons, such as Venice, Murano and Burano, which it
+fills as land, like those of lakes. Where an official count measures the same thing, the two
+agree: Croatia's Hydrographic Institute has 79 islands over 1 km² and 525 islets of a hectare or
+more, and OpenStreetMap 79 and 524. The data page tells how else the count was checked.
 """
 
 nbDrawing data / "map-every.svg", tr"Every island of a hectare or more: the 195 of the list in blue, the others in the colour of the circles"
@@ -224,12 +231,13 @@ nbText: tr"Here they are by country, with the 195 of the list among them:"
 
 const countryKm2 = {"IT": 302_068.0, "CY": 9_251.0, "FR": 551_695.0, "GR": 131_957.0, "ES": 505_990.0,
                     "TN": 163_610.0, "HR": 56_594.0, "MT": 316.0, "TR": 783_562.0, "AL": 28_748.0,
-                    "EG": 1_010_408.0, "LY": 1_759_541.0, "DZ": 2_381_741.0}.toTable
+                    "EG": 1_010_408.0, "LY": 1_759_541.0, "DZ": 2_381_741.0,
+                    "ME": 13_812.0, "LB": 10_452.0, "MA": 446_550.0, "SY": 185_180.0, "IL": 22_145.0}.toTable
   ## Each country's area (Wikipedia; France: metropolitan; Cyprus: the whole island).
 
 nbShowCode:
   let every = story("countries.csv")
-  let d = every.keep(proc (i: int): bool = every["km2", i].toFloat >= 1)
+  let d = every.keep(proc (i: int): bool = every["hectare", i].toFloat >= 1)
                .withColumn("share", proc (i: int): Value =
                  toValue(every["km2", i].toFloat / countryKm2[$every["code", i]]))
   let t = tabella(d, rownameCol = "code", locale = lang):
@@ -243,6 +251,7 @@ nbShowCode:
     tabOptions(tableFontSize = "14px", dataRowPaddingHorizontal = "3px", columnLabelsPaddingHorizontal = "3px")
     fmtFraction "share", accuracy = "low"
     subSmallVals "share", threshold = 0.01, smallPattern = "<1/100"
+    subSmallVals "km2", threshold = 1, smallPattern = "<1"
     tabSpanner tr"islands", ["hectare", "listed"]
     colsLabel:
       hectare: tr"all"
@@ -260,7 +269,7 @@ nbShowCode:
       loc.columnLabels(cols("hectare"))
     tabFootnote tr"From Wikipedia's list for its 195 islands, and from Wikidata for the others, where it has a count: most small islands have none, and few people.",
       loc.columnLabels(cols("people"))
-    tabSourceNote md(tr"Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Nine other countries have islets under 1 km² in all.")
+    tabSourceNote md(tr"Every island: OpenStreetMap's land polygons (© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL), not the Peloponnese and Kassandra, cut off by canals, nor islands in lakes; the country from [Natural Earth](https://www.naturalearthdata.com/); Wikipedia, [List of islands in the Mediterranean](https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean) (area, population); Wikidata. Gibraltar, Monaco, Slovenia and Bosnia and Herzegovina have only islets smaller than a hectare.")
   nbTable t
 
 nbNote(tr"""

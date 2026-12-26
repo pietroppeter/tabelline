@@ -1,7 +1,6 @@
 # The islands of the Mediterranean that are not one of the list's 195, of 0.01 km² or more: OpenStreetMap's land polygons in the sea (© OpenStreetMap contributors, ODbL), each with the centroid of its outline (lon, lat), its country from Natural Earth (public domain), its km² and its sea as the IHO draws them (Marine Regions, CC BY 4.0).
 lon,lat,code,km2,iho_sea
 -5.419,35.914,ES,0.141,Strait of Gibraltar
--5.296,35.894,ES,3.46,Alboran Sea
 -5.274,36.29,ES,0.019,Alboran Sea
 -4.36,35.153,MA,0.023,Alboran Sea
 -3.902,35.215,ES,0.018,Alboran Sea
@@ -48,7 +47,6 @@ lon,lat,code,km2,iho_sea
 -0.708,37.728,ES,0.166,Mediterranean Sea - Western Basin
 -0.487,38.167,ES,0.018,Mediterranean Sea - Western Basin
 -0.474,38.165,ES,0.404,Mediterranean Sea - Western Basin
--0.248,35.824,DZ,0.064,Mediterranean Sea - Western Basin
 -0.131,38.502,ES,0.069,Mediterranean Sea - Western Basin
 0.217,38.727,ES,0.022,Mediterranean Sea - Western Basin
 0.23,38.755,ES,0.085,Mediterranean Sea - Western Basin
@@ -86,7 +84,6 @@ lon,lat,code,km2,iho_sea
 1.578,38.982,ES,0.011,Balearic Sea
 1.584,38.984,ES,0.044,Balearic Sea
 1.644,39.036,ES,0.594,Balearic Sea
-2.174,41.346,ES,0.682,Balearic Sea
 2.32,39.584,ES,2.706,Balearic Sea
 2.348,39.577,ES,0.023,Balearic Sea
 2.45,39.498,ES,0.084,Balearic Sea
@@ -105,7 +102,6 @@ lon,lat,code,km2,iho_sea
 3.001,39.31,ES,0.027,Balearic Sea
 3.01,39.299,ES,0.013,Balearic Sea
 3.011,39.305,ES,0.058,Balearic Sea
-3.072,36.77,DZ,0.091,Mediterranean Sea - Western Basin
 3.131,39.945,ES,0.027,Balearic Sea
 3.147,39.921,ES,0.117,Balearic Sea
 3.17,39.835,ES,0.024,Balearic Sea
@@ -119,8 +115,6 @@ lon,lat,code,km2,iho_sea
 3.352,36.794,DZ,0.014,Mediterranean Sea - Western Basin
 3.698,43.409,FR,0.213,Mediterranean Sea - Western Basin
 3.699,43.403,FR,0.254,Mediterranean Sea - Western Basin
-3.715,43.396,FR,0.08,Mediterranean Sea - Western Basin
-3.732,43.411,FR,0.079,Mediterranean Sea - Western Basin
 4.032,40.068,ES,0.041,Balearic Sea
 4.043,40.058,ES,0.01,Balearic Sea
 4.075,40.092,ES,0.084,Balearic Sea
@@ -139,11 +133,9 @@ lon,lat,code,km2,iho_sea
 5.23,43.199,FR,0.019,Mediterranean Sea - Western Basin
 5.287,43.279,FR,0.011,Mediterranean Sea - Western Basin
 5.303,43.276,FR,1.87,Mediterranean Sea - Western Basin
-5.308,43.36,FR,0.015,Mediterranean Sea - Western Basin
 5.326,43.28,FR,0.032,Mediterranean Sea - Western Basin
 5.327,43.214,FR,0.022,Mediterranean Sea - Western Basin
 5.335,43.211,FR,0.281,Mediterranean Sea - Western Basin
-5.349,43.322,FR,0.276,Mediterranean Sea - Western Basin
 5.357,43.2,FR,0.028,Mediterranean Sea - Western Basin
 5.365,43.197,FR,0.188,Mediterranean Sea - Western Basin
 5.385,43.176,FR,0.892,Mediterranean Sea - Western Basin
@@ -160,7 +152,6 @@ lon,lat,code,km2,iho_sea
 5.793,43.069,FR,0.014,Mediterranean Sea - Western Basin
 5.916,43.118,FR,0.128,Mediterranean Sea - Western Basin
 5.923,43.117,FR,0.036,Mediterranean Sea - Western Basin
-5.924,43.117,FR,0.026,Mediterranean Sea - Western Basin
 6.091,43.041,FR,0.01,Mediterranean Sea - Western Basin
 6.143,43.019,FR,0.163,Mediterranean Sea - Western Basin
 6.161,43.004,FR,0.022,Mediterranean Sea - Western Basin
@@ -208,14 +199,11 @@ lon,lat,code,km2,iho_sea
 8.65,42.479,FR,0.011,Mediterranean Sea - Western Basin
 8.716,38.914,IT,0.109,Tyrrhenian Sea
 8.746,41.812,FR,0.022,Mediterranean Sea - Western Basin
-8.792,44.416,IT,0.091,Ligurian Sea
 8.8,42.601,FR,0.017,Mediterranean Sea - Western Basin
 8.813,38.892,IT,0.043,Tyrrhenian Sea
-8.849,44.407,IT,0.115,Ligurian Sea
 8.863,41.014,IT,0.05,Mediterranean Sea - Western Basin
 8.874,37.498,TN,0.29,Mediterranean Sea - Western Basin
 8.882,37.494,TN,0.12,Mediterranean Sea - Western Basin
-8.908,44.397,IT,0.182,Ligurian Sea
 8.932,42.646,FR,0.012,Mediterranean Sea - Western Basin
 8.935,42.643,FR,0.154,Mediterranean Sea - Western Basin
 8.949,37.552,TN,0.031,Mediterranean Sea - Western Basin
@@ -223,7 +211,6 @@ lon,lat,code,km2,iho_sea
 9.021,41.46,FR,0.025,Mediterranean Sea - Western Basin
 9.032,39.004,IT,0.024,Tyrrhenian Sea
 9.074,41.473,FR,0.013,Mediterranean Sea - Western Basin
-9.097,39.199,IT,0.025,Tyrrhenian Sea
 9.102,41.427,FR,0.012,Mediterranean Sea - Western Basin
 9.134,41.393,FR,0.016,Tyrrhenian Sea
 9.184,41.251,IT,0.04,Tyrrhenian Sea
@@ -312,16 +299,13 @@ lon,lat,code,km2,iho_sea
 9.819,40.539,IT,0.044,Tyrrhenian Sea
 9.845,44.044,IT,1.581,Tyrrhenian Sea
 9.851,44.027,IT,0.125,Tyrrhenian Sea
-9.869,44.075,IT,0.032,Tyrrhenian Sea
 9.896,37.279,TN,0.024,Mediterranean Sea - Western Basin
 9.899,43.429,IT,2.231,Tyrrhenian Sea
 10.031,34.173,TN,0.039,Mediterranean Sea - Eastern Basin
 10.106,42.584,IT,0.015,Tyrrhenian Sea
 10.12,37.354,TN,0.018,Mediterranean Sea - Western Basin
 10.125,37.356,TN,0.078,Mediterranean Sea - Western Basin
-10.198,37.087,TN,0.013,Mediterranean Sea - Western Basin
 10.239,37.202,TN,0.054,Mediterranean Sea - Western Basin
-10.288,43.55,IT,0.067,Tyrrhenian Sea
 10.312,34.369,TN,2.282,Mediterranean Sea - Eastern Basin
 10.326,36.844,TN,0.055,Mediterranean Sea - Western Basin
 10.328,37.182,TN,0.075,Mediterranean Sea - Western Basin
@@ -364,7 +348,6 @@ lon,lat,code,km2,iho_sea
 10.99,33.668,TN,1.291,Mediterranean Sea - Eastern Basin
 11.004,35.761,TN,0.018,Mediterranean Sea - Eastern Basin
 11.008,35.768,TN,0.498,Mediterranean Sea - Eastern Basin
-11.013,33.754,TN,0.01,Mediterranean Sea - Eastern Basin
 11.033,35.797,TN,2.532,Mediterranean Sea - Eastern Basin
 11.096,35.156,TN,0.04,Mediterranean Sea - Eastern Basin
 11.104,42.251,IT,2.338,Tyrrhenian Sea
@@ -395,7 +378,6 @@ lon,lat,code,km2,iho_sea
 12.043,37.959,IT,0.014,Tyrrhenian Sea
 12.302,37.915,IT,0.042,Tyrrhenian Sea
 12.321,35.552,IT,0.035,Mediterranean Sea - Eastern Basin
-12.321,45.228,IT,0.013,Adriatic Sea
 12.414,37.99,IT,0.035,Tyrrhenian Sea
 12.425,37.989,IT,0.033,Tyrrhenian Sea
 12.443,37.878,IT,5.832,Tyrrhenian Sea
@@ -416,7 +398,6 @@ lon,lat,code,km2,iho_sea
 13.417,45.675,IT,0.021,Adriatic Sea
 13.423,45.664,IT,0.294,Adriatic Sea
 13.424,40.793,IT,1.386,Tyrrhenian Sea
-13.434,45.676,IT,0.012,Adriatic Sea
 13.454,40.79,IT,0.301,Tyrrhenian Sea
 13.575,45.191,HR,0.017,Adriatic Sea
 13.583,45.142,HR,0.033,Adriatic Sea
@@ -470,7 +451,6 @@ lon,lat,code,km2,iho_sea
 14.088,40.792,IT,0.028,Tyrrhenian Sea
 14.164,40.796,IT,0.308,Tyrrhenian Sea
 14.175,44.728,HR,0.021,Adriatic Sea
-14.251,37.031,IT,0.026,Mediterranean Sea - Eastern Basin
 14.255,44.676,HR,0.036,Adriatic Sea
 14.285,44.66,HR,0.018,Adriatic Sea
 14.302,44.778,HR,0.016,Adriatic Sea
@@ -491,7 +471,6 @@ lon,lat,code,km2,iho_sea
 14.424,44.551,HR,0.095,Adriatic Sea
 14.43,40.58,IT,0.017,Tyrrhenian Sea
 14.43,40.582,IT,0.01,Tyrrhenian Sea
-14.431,45.325,HR,0.038,Adriatic Sea
 14.432,44.55,HR,0.777,Adriatic Sea
 14.435,40.582,IT,0.042,Tyrrhenian Sea
 14.49,44.724,HR,0.08,Adriatic Sea
@@ -550,14 +529,14 @@ lon,lat,code,km2,iho_sea
 14.834,44.996,HR,0.057,Adriatic Sea
 14.846,44.188,HR,0.06,Adriatic Sea
 14.855,44.182,HR,0.181,Adriatic Sea
-14.858,44.379,HR,1.057,Adriatic Sea
+14.858,44.379,HR,1.061,Adriatic Sea
 14.859,44.733,HR,0.047,Adriatic Sea
 14.86,44.478,HR,2.022,Adriatic Sea
 14.875,44.363,HR,0.065,Adriatic Sea
 14.88,44.238,HR,0.084,Adriatic Sea
 14.882,44.454,HR,0.031,Adriatic Sea
 14.893,44.395,HR,0.024,Adriatic Sea
-14.896,44.5,HR,0.012,Adriatic Sea
+14.896,44.5,HR,0.011,Adriatic Sea
 14.899,44.194,HR,0.116,Adriatic Sea
 14.916,44.93,HR,0.018,Adriatic Sea
 14.917,44.162,HR,4.093,Adriatic Sea
@@ -591,6 +570,7 @@ lon,lat,code,km2,iho_sea
 15.089,43.994,HR,0.287,Adriatic Sea
 15.09,44.002,HR,0.025,Adriatic Sea
 15.098,38.639,IT,0.02,Tyrrhenian Sea
+15.101,44.451,HR,0.011,Adriatic Sea
 15.104,44.031,HR,0.038,Adriatic Sea
 15.105,36.792,IT,0.05,Ionian Sea
 15.114,38.639,IT,0.03,Tyrrhenian Sea
@@ -860,8 +840,6 @@ lon,lat,code,km2,iho_sea
 15.941,43.513,HR,0.174,Adriatic Sea
 15.943,43.519,HR,0.029,Adriatic Sea
 15.948,43.534,HR,0.016,Adriatic Sea
-15.95,41.618,IT,0.052,Adriatic Sea
-15.961,43.532,HR,0.015,Adriatic Sea
 16.011,43.474,HR,0.018,Adriatic Sea
 16.028,43.473,HR,0.481,Adriatic Sea
 16.034,43.48,HR,0.023,Adriatic Sea
@@ -1057,7 +1035,6 @@ lon,lat,code,km2,iho_sea
 19.996,39.775,AL,0.034,Adriatic Sea
 20.006,39.69,GR,0.026,Ionian Sea
 20.144,39.582,GR,0.022,Ionian Sea
-20.15,39.559,GR,0.234,Ionian Sea
 20.156,39.509,GR,0.109,Ionian Sea
 20.182,39.614,GR,0.016,Ionian Sea
 20.189,39.2,GR,0.176,Ionian Sea
@@ -1150,8 +1127,6 @@ lon,lat,code,km2,iho_sea
 21.697,36.827,GR,0.02,Ionian Sea
 21.701,36.736,GR,0.014,Ionian Sea
 21.708,36.757,GR,0.046,Ionian Sea
-21.714,38.228,GR,0.012,Ionian Sea
-21.73,38.253,GR,0.019,Ionian Sea
 21.741,36.754,GR,0.504,Ionian Sea
 21.886,36.697,GR,0.927,Ionian Sea
 22.072,38.367,GR,2.298,Ionian Sea
@@ -1171,7 +1146,6 @@ lon,lat,code,km2,iho_sea
 22.7,38.296,GR,0.096,Ionian Sea
 22.739,40.513,GR,0.032,Aegean Sea
 22.744,40.522,GR,0.081,Aegean Sea
-22.744,40.524,GR,0.066,Aegean Sea
 22.75,40.513,GR,0.015,Aegean Sea
 22.796,40.561,GR,0.016,Aegean Sea
 22.811,40.565,GR,0.022,Aegean Sea
@@ -1310,7 +1284,6 @@ lon,lat,code,km2,iho_sea
 23.62,39.136,GR,0.018,Aegean Sea
 23.626,39.114,GR,0.03,Aegean Sea
 23.638,39.117,GR,0.334,Aegean Sea
-23.669,37.935,GR,0.012,Aegean Sea
 23.698,38.764,GR,0.019,Aegean Sea
 23.726,40.062,GR,0.706,Aegean Sea
 23.746,37.836,GR,0.06,Aegean Sea
@@ -1645,7 +1618,7 @@ lon,lat,code,km2,iho_sea
 26.326,36.986,GR,0.187,Aegean Sea
 26.34,35.274,GR,1.709,Aegean Sea
 26.344,38.422,TR,0.029,Aegean Sea
-26.345,38.439,TR,6.815,Aegean Sea
+26.345,38.439,TR,6.818,Aegean Sea
 26.348,36.61,GR,0.61,Aegean Sea
 26.358,36.6,GR,0.052,Aegean Sea
 26.36,36.594,GR,0.103,Aegean Sea
@@ -1871,7 +1844,6 @@ lon,lat,code,km2,iho_sea
 27.057,35.597,GR,0.106,Aegean Sea
 27.057,36.955,GR,0.037,Aegean Sea
 27.064,38.46,TR,0.024,Aegean Sea
-27.066,38.466,TR,0.019,Aegean Sea
 27.067,37.083,GR,0.024,Aegean Sea
 27.07,38.462,TR,0.011,Aegean Sea
 27.072,36.57,GR,1.183,Aegean Sea
@@ -1891,7 +1863,7 @@ lon,lat,code,km2,iho_sea
 27.157,37.591,TR,0.012,Aegean Sea
 27.179,36.681,GR,0.21,Aegean Sea
 27.18,35.455,GR,0.035,Mediterranean Sea - Eastern Basin
-27.182,37.005,TR,0.029,Aegean Sea
+27.182,37.005,TR,0.027,Aegean Sea
 27.182,37.562,TR,0.033,Aegean Sea
 27.183,37.527,TR,0.035,Aegean Sea
 27.185,37.508,TR,1.202,Aegean Sea
@@ -1908,7 +1880,7 @@ lon,lat,code,km2,iho_sea
 27.207,35.822,GR,0.015,Aegean Sea
 27.21,37.085,TR,0.484,Aegean Sea
 27.211,37.006,TR,0.012,Aegean Sea
-27.216,37.006,TR,0.748,Aegean Sea
+27.216,37.006,TR,0.74,Aegean Sea
 27.231,36.984,TR,0.074,Aegean Sea
 27.235,35.824,GR,0.019,Aegean Sea
 27.236,37.088,TR,0.186,Aegean Sea
@@ -1920,7 +1892,7 @@ lon,lat,code,km2,iho_sea
 27.33,37.327,TR,0.408,Aegean Sea
 27.356,37.175,TR,0.134,Aegean Sea
 27.36,37.009,TR,0.126,Aegean Sea
-27.367,37.283,TR,0.122,Aegean Sea
+27.367,37.283,TR,0.121,Aegean Sea
 27.37,37.167,TR,1.006,Aegean Sea
 27.384,36.996,TR,0.422,Aegean Sea
 27.384,37.004,TR,0.015,Aegean Sea
@@ -2021,7 +1993,6 @@ lon,lat,code,km2,iho_sea
 28.09,40.452,TR,0.137,Sea of Marmara
 28.094,36.074,GR,0.015,Mediterranean Sea - Eastern Basin
 28.101,40.468,TR,0.149,Sea of Marmara
-28.122,36.804,TR,0.017,Aegean Sea
 28.124,36.804,TR,0.031,Aegean Sea
 28.125,36.762,TR,0.034,Aegean Sea
 28.126,36.598,TR,0.242,Aegean Sea
@@ -2068,7 +2039,7 @@ lon,lat,code,km2,iho_sea
 29.101,36.65,TR,0.15,Mediterranean Sea - Eastern Basin
 29.113,40.82,TR,0.033,Sea of Marmara
 29.122,40.858,TR,5.348,Sea of Marmara
-29.144,40.851,TR,0.332,Sea of Marmara
+29.144,40.851,TR,0.33,Sea of Marmara
 29.274,40.792,TR,0.026,Sea of Marmara
 29.355,36.214,TR,0.501,Mediterranean Sea - Eastern Basin
 29.371,36.222,TR,0.225,Mediterranean Sea - Eastern Basin
@@ -2132,7 +2103,6 @@ lon,lat,code,km2,iho_sea
 34.914,32.611,IL,0.012,Mediterranean Sea - Eastern Basin
 35.368,33.573,LB,0.016,Mediterranean Sea - Eastern Basin
 35.396,36.558,TR,0.01,Mediterranean Sea - Eastern Basin
-35.478,33.836,LB,0.08,Mediterranean Sea - Eastern Basin
 35.602,36.706,TR,0.017,Mediterranean Sea - Eastern Basin
 35.612,36.722,TR,0.068,Mediterranean Sea - Eastern Basin
 35.762,34.498,LB,0.03,Mediterranean Sea - Eastern Basin
@@ -2140,6 +2110,5 @@ lon,lat,code,km2,iho_sea
 35.778,34.486,LB,0.048,Mediterranean Sea - Eastern Basin
 35.8,34.463,LB,0.027,Mediterranean Sea - Eastern Basin
 35.81,34.457,LB,0.016,Mediterranean Sea - Eastern Basin
-35.824,34.464,LB,0.059,Mediterranean Sea - Eastern Basin
 35.859,34.856,SY,0.204,Mediterranean Sea - Eastern Basin
 35.873,34.823,SY,0.011,Mediterranean Sea - Eastern Basin
